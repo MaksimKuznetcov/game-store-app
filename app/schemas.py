@@ -53,3 +53,7 @@ class OrderResponse(BaseModel):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class WalletTopUp(BaseModel):
+    amount: float = Field(..., gt=0, le=50000)
