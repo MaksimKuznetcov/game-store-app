@@ -51,9 +51,15 @@ def serve_frontend():
 def serve_profile():
     return FileResponse("app/static/profile.html")
 
+
 @app.get("/admin", include_in_schema=False)
 def serve_admin():
     return FileResponse("app/static/admin.html")
+
+
+@app.get("/topup", include_in_schema=False)
+def serve_topup():
+    return FileResponse("app/static/topup.html")
 
 
 @app.get("/health", tags=["System"])

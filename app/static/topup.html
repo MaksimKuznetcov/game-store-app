@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Пополнение баланса — GameStore</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <a href="/" class="logo" style="text-decoration: none;">GameStore</a>
+            <div class="user-panel">
+                <a href="/" data-testid="back-to-catalog-link" style="color: var(--text); text-decoration: none;">В каталог</a>
+                <a href="/profile" data-testid="profile-nav-link" style="color: var(--text); text-decoration: none;">Мои ключи</a>
+                <span>Баланс: <strong id="balanceDisplay" data-testid="balance-display">0</strong> ₽</span>
+                <button class="secondary" onclick="logout()" data-testid="logout-btn">Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="max-width: 480px;">
+        <div id="alertBox" class="alert" data-testid="alert-box"></div>
+        <div class="card" style="gap: 14px;">
+            <h2>Пополнение кошелька</h2>
+
+            <div style="display: flex; gap: 8px;">
+                <button type="button" class="secondary" onclick="setTopupAmount(500)" data-testid="preset-500-btn">500 ₽</button>
+                <button type="button" class="secondary" onclick="setTopupAmount(1000)" data-testid="preset-1000-btn">1000 ₽</button>
+                <button type="button" class="secondary" onclick="setTopupAmount(3000)" data-testid="preset-3000-btn">3000 ₽</button>
+            </div>
+
+            <input type="number" id="topupAmount" placeholder="Сумма пополнения (₽)" value="1000" min="1" max="50000" data-testid="topup-amount-input">
+
+            <label style="font-size: 0.9rem; color: var(--muted);">Способ оплаты:</label>
+            <select id="paymentMethod" onchange="toggleCardFields()" data-testid="payment-method-select">
+                <option value="card">Банковская карта</option>
+                <option value="sbp">СБП (Система быстрых платежей)</option>
+            </select>
+
+            <div id="cardFields" data-testid="card-fields" style="display: flex; flex-direction: column; gap: 10px;">
+                <input type="text" id="cardNumber" placeholder="Номер карты (16 цифр)" maxlength="16" data-testid="card-number-input">
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="cardExpiry" placeholder="ММ/ГГ" maxlength="5" style="width: 50%;" data-testid="card-expiry-input">
+                    <input type="password" id="cardCvv" placeholder="CVV" maxlength="3" style="width: 50%;" data-testid="card-cvv-input">
+                </div>
+            </div>
+
+            <div id="sbpInfo" data-testid="sbp-info" style="display: none; background: #0f172a; padding: 12px; border-radius: 6px; font-size: 0.9rem; color: var(--muted);">
+                Оплата пройдет мгновенно по виртуальному QR-коду СБП.
+            </div>
+
+            <button class="success" id="submitTopupBtn" onclick="submitTopUp()" data-testid="submit-topup-btn">Перейти к оплате</button>
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

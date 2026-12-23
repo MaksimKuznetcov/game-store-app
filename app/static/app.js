@@ -70,19 +70,63 @@ function logout() {
     window.location.href = "/";
 }
 
-async function topUpWallet() {
-    const res = await fetch("/api/wallet/topup", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`
-        },
-        body: JSON.stringify({ amount: 1000 })
-    });
-    if (res.ok) {
-        const user = await res.json();
-        document.getElementById("balanceDisplay").textContent = user.balance;
-        showAlert("Баланс пополнен на 1000 ₽");
+function setTopupAmount(val) {
+    document.getElementById("topupAmount").value = val;
+}
+
+function toggleCardFields() {
+    const method = document.getElementById("paymentMethod").value;
+    document.getElementById("cardFields").style.display = method === "card" ? "flex" : "none";
+    document.getElementById("sbpInfo").style.display = method === "sbp" ? "block" : "none";
+}
+
+async function submitTopUp() {
+    const btn = document.getElementById("submitTopupBtn");
+    if (btn.disabled) return;
+
+    const amount = parseFloat(document.getElementById("topupAmount").value);
+    const method = document.getElementById("paymentMethod").value;
+
+    if (!amount || amount <= 0 || amount > 50000) {
+        return showAlert("Введите корректную сумму от 1 до 50000 ₽", true);
+    }
+
+    if (method === "card") {
+        const cardNum = document.getElementById("cardNumber").value.trim();
+        const expiry = document.getElementById("cardExpiry").value.trim();
+        const cvv = document.getElementById("cardCvv").value.trim();
+        if (cardNum.length !== 16 || !/^\d+$/.test(cardNum)) {
+            return showAlert("Номер карты должен содержать 16 цифр", true);
+        }
+        if (expiry.length < 4 || cvv.length !== 3) {
+            return showAlert("Заполните срок действия и CVV-код карты", true);
+        }
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Обработка платежа...";
+
+    // Имитация задержки платежного шлюза (1 секунда)
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    try {
+        const res = await fetch("/api/wallet/topup", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({ amount })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            return showAlert(data.detail || "Ошибка проведения платежа", true);
+        }
+        document.getElementById("balanceDisplay").textContent = data.balance;
+        showAlert(`Оплата прошла успешно! Баланс пополнен на ${amount} ₽`);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "Перейти к оплате";
     }
 }
 
@@ -240,7 +284,7 @@ async function createGameAdmin() {
 async function initPage() {
     const path = window.location.pathname;
     if (!token) {
-        if (path === "/profile" || path === "/admin") {
+        if (path === "/profile" || path === "/admin" || path === "/topup") {
             window.location.href = "/";
         }
         return;
