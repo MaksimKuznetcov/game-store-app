@@ -8,16 +8,16 @@
 <body>
     <header>
         <div class="container nav">
-            <a href="/" class="logo" style="text-decoration: none;">GameStore</a>
+            <a href="/" class="logo">GameStore</a>
             <div class="user-panel" id="guestPanel" data-testid="guest-panel">
                 <button onclick="openAuthModal('login')" data-testid="open-login-btn">Войти</button>
                 <button class="secondary" onclick="openAuthModal('register')" data-testid="open-register-btn">Регистрация</button>
             </div>
             <div class="user-panel" id="userPanel" data-testid="user-panel" style="display: none;">
-                <a href="/admin" id="adminLink" data-testid="admin-nav-link" style="display: none; color: #f59e0b; font-weight: 600; text-decoration: none;">Админ-панель</a>
-                <a href="/profile" data-testid="profile-nav-link" style="color: var(--text); text-decoration: none; font-weight: 600;">Мои ключи</a>
+                <a href="/admin" id="adminLink" class="nav-link admin" data-testid="admin-nav-link" style="display: none;">Админ-панель</a>
+                <a href="/profile" class="nav-link" data-testid="profile-nav-link">Мои ключи</a>
                 <span>Баланс: <strong id="balanceDisplay" data-testid="balance-display">0</strong> ₽</span>
-                <a href="/topup" data-testid="topup-nav-link" style="background: var(--success); color: white; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-weight: 600;">Пополнить</a>
+                <a href="/topup" class="btn-link" data-testid="topup-nav-link">Пополнить</a>
                 <button class="secondary" onclick="logout()" data-testid="logout-btn">Выйти</button>
             </div>
         </div>

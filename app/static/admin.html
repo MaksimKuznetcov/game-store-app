@@ -8,17 +8,17 @@
 <body>
     <header>
         <div class="container nav">
-            <a href="/" class="logo" style="text-decoration: none;">GameStore Admin</a>
+            <a href="/" class="logo">GameStore Admin</a>
             <div class="user-panel">
-                <a href="/" data-testid="back-to-catalog-link" style="color: var(--text); text-decoration: none;">В каталог</a>
+                <a href="/" class="nav-link" data-testid="back-to-catalog-link">В каталог</a>
                 <button class="secondary" onclick="logout()" data-testid="logout-btn">Выйти</button>
             </div>
         </div>
     </header>
 
-    <main class="container" style="max-width: 500px;">
+    <main class="container form-box">
         <div id="alertBox" class="alert" data-testid="alert-box"></div>
-        <div class="card" style="gap: 12px;">
+        <div class="card form-card">
             <h2>Добавить игру в каталог</h2>
             <input type="text" id="newGameTitle" placeholder="Название игры" data-testid="admin-title-input">
             <select id="newGameGenre" data-testid="admin-genre-select">

@@ -67,3 +67,19 @@ input, select {
     border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between;
 }
 .key-box { font-family: monospace; background: #0f172a; padding: 4px 8px; border-radius: 4px; color: var(--success); }
+
+.nav-link { color: var(--text); text-decoration: none; font-weight: 600; }
+.nav-link.admin { color: #f59e0b; }
+.btn-link {
+    background: var(--success); color: white; padding: 6px 12px;
+    border-radius: 6px; text-decoration: none; font-weight: 600;
+}
+.form-box { max-width: 480px; }
+.form-card { gap: 14px; }
+.row { display: flex; gap: 10px; align-items: center; }
+.col { display: flex; flex-direction: column; gap: 10px; }
+.half { width: 50%; }
+.info-box {
+    background: #0f172a; padding: 12px; border-radius: 6px;
+    font-size: 0.9rem; color: var(--muted);
+}

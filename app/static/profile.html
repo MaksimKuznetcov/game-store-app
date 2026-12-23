@@ -8,12 +8,12 @@
 <body>
     <header>
         <div class="container nav">
-            <a href="/" class="logo" style="text-decoration: none;">GameStore</a>
+            <a href="/" class="logo">GameStore</a>
             <div class="user-panel">
-                <a href="/" data-testid="back-to-catalog-link" style="color: var(--text); text-decoration: none;">В каталог</a>
+                <a href="/" class="nav-link" data-testid="back-to-catalog-link">В каталог</a>
                 <span>Игрок: <strong id="usernameDisplay" data-testid="profile-username"></strong></span>
                 <span>Баланс: <strong id="balanceDisplay" data-testid="profile-balance">0</strong> ₽</span>
-                <a href="/topup" data-testid="topup-nav-link" style="background: var(--success); color: white; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-weight: 600;">Пополнить</a>
+                <a href="/topup" class="btn-link" data-testid="topup-nav-link">Пополнить</a>
                 <button class="secondary" onclick="logout()" data-testid="logout-btn">Выйти</button>
             </div>
         </div>
@@ -21,7 +21,7 @@
 
     <main class="container">
         <div id="alertBox" class="alert" data-testid="alert-box"></div>
-        <h2 style="margin-bottom: 20px;">Мои купленные игры</h2>
+        <h2 class="mb-20">Мои купленные игры</h2>
         <div id="ordersList" data-testid="orders-list"></div>
     </main>
 
