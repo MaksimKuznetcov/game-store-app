@@ -3,6 +3,8 @@ import string
 from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI, HTTPException, Query, status
 from fastapi.security import OAuth2PasswordRequestForm
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 
 from app import auth, models, schemas
@@ -35,6 +37,14 @@ app = FastAPI(
     version="0.3.0",
     lifespan=lifespan,
 )
+
+
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def serve_frontend():
+    return FileResponse("app/static/index.html")
 
 
 @app.get("/health", tags=["System"])

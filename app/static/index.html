@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>GameStore — Магазин цифровых ключей</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <div class="logo">GameStore</div>
+            <div class="user-panel" id="guestPanel" data-testid="guest-panel">
+                <button onclick="openAuthModal('login')" data-testid="open-login-btn">Войти</button>
+                <button class="secondary" onclick="openAuthModal('register')" data-testid="open-register-btn">Регистрация</button>
+            </div>
+            <div class="user-panel" id="userPanel" data-testid="user-panel" style="display: none;">
+                <span>Игрок: <strong id="usernameDisplay" data-testid="username-display"></strong></span>
+                <span>Баланс: <strong id="balanceDisplay" data-testid="balance-display">0</strong> ₽</span>
+                <button class="success" onclick="topUpWallet()" data-testid="topup-btn">+1000 ₽</button>
+                <button class="secondary" onclick="logout()" data-testid="logout-btn">Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="alertBox" class="alert" data-testid="alert-box"></div>
+
+        <section class="filters">
+            <input type="text" id="searchInput" placeholder="Поиск игры..." data-testid="search-input">
+            <select id="genreSelect" data-testid="genre-select">
+                <option value="">Все жанры</option>
+                <option value="RPG">RPG</option>
+                <option value="Action">Action</option>
+                <option value="Indie">Indie</option>
+            </select>
+            <select id="platformSelect" data-testid="platform-select">
+                <option value="">Все платформы</option>
+                <option value="PC">PC</option>
+                <option value="PS5">PS5</option>
+            </select>
+            <button onclick="loadGames()" data-testid="apply-filters-btn">Найти</button>
+        </section>
+
+        <section class="grid" id="gamesGrid" data-testid="games-grid"></section>
+
+        <section class="orders-section" id="ordersSection" data-testid="orders-section" style="display: none;">
+            <h2>Мои купленные ключи</h2>
+            <div id="ordersList" data-testid="orders-list" style="margin-top: 15px;"></div>
+        </section>
+    </main>
+
+    <!-- Модалка входа/регистрации -->
+    <div class="modal" id="authModal" data-testid="auth-modal">
+        <div class="modal-content">
+            <h3 id="authModalTitle" data-testid="auth-modal-title">Вход</h3>
+            <input type="text" id="authUsername" placeholder="Логин" data-testid="auth-username-input">
+            <input type="password" id="authPassword" placeholder="Пароль" data-testid="auth-password-input">
+            <button onclick="submitAuth()" data-testid="auth-submit-btn">Продолжить</button>
+            <button class="secondary" onclick="closeModals()" data-testid="auth-cancel-btn">Отмена</button>
+        </div>
+    </div>
+
+    <!-- Модалка покупки -->
+    <div class="modal" id="buyModal" data-testid="buy-modal">
+        <div class="modal-content">
+            <h3>Покупка игры</h3>
+            <p id="buyGameTitle" data-testid="buy-game-title"></p>
+            <p>Цена: <strong id="buyGamePrice" data-testid="buy-game-price"></strong> ₽</p>
+            <input type="text" id="promoInput" placeholder="Промокод (например SALE20)" data-testid="promo-input">
+            <button class="success" onclick="confirmBuy()" data-testid="confirm-buy-btn">Оплатить</button>
+            <button class="secondary" onclick="closeModals()" data-testid="cancel-buy-btn">Отмена</button>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
