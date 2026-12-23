@@ -159,6 +159,27 @@ async function confirmBuy() {
     }
 }
 
+function toggleKey(orderId, realKey) {
+    const keyEl = document.getElementById(`key-${orderId}`);
+    const btnEl = document.querySelector(`[data-testid="toggle-key-btn-${orderId}"]`);
+    const isHidden = keyEl.getAttribute("data-hidden") === "true";
+
+    if (isHidden) {
+        keyEl.textContent = realKey;
+        keyEl.setAttribute("data-hidden", "false");
+        btnEl.textContent = "Скрыть";
+    } else {
+        keyEl.textContent = "••••-••••-••••";
+        keyEl.setAttribute("data-hidden", "true");
+        btnEl.textContent = "Показать";
+    }
+}
+
+async function copyKey(realKey) {
+    await navigator.clipboard.writeText(realKey);
+    showAlert("Ключ скопирован в буфер обмена");
+}
+
 async function loadOrders() {
     const list = document.getElementById("ordersList");
     if (!list) return;
@@ -177,10 +198,14 @@ async function loadOrders() {
         item.innerHTML = `
             <span>Заказ #${o.id} — Игра #${o.game_id} (оплачено ${o.price_paid} ₽)</span>
             <div style="display: flex; gap: 10px; align-items: center;">
-                <span class="key-box" id="key-${o.id}" data-testid="order-key-${o.id}">••••-••••-••••</span>
-                <button class="secondary" data-testid="reveal-key-btn-${o.id}"
-                    onclick="document.getElementById('key-${o.id}').textContent='${o.activation_key}'; this.remove();">
-                    Показать ключ
+                <span class="key-box" id="key-${o.id}" data-hidden="true" data-testid="order-key-${o.id}">••••-••••-••••</span>
+                <button class="secondary" data-testid="toggle-key-btn-${o.id}"
+                    onclick="toggleKey(${o.id}, '${o.activation_key}')">
+                    Показать
+                </button>
+                <button data-testid="copy-key-btn-${o.id}"
+                    onclick="copyKey('${o.activation_key}')">
+                    Скопировать
                 </button>
             </div>
         `;
