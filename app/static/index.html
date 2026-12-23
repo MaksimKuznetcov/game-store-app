@@ -8,13 +8,14 @@
 <body>
     <header>
         <div class="container nav">
-            <div class="logo">GameStore</div>
+            <a href="/" class="logo" style="text-decoration: none;">GameStore</a>
             <div class="user-panel" id="guestPanel" data-testid="guest-panel">
                 <button onclick="openAuthModal('login')" data-testid="open-login-btn">Войти</button>
                 <button class="secondary" onclick="openAuthModal('register')" data-testid="open-register-btn">Регистрация</button>
             </div>
             <div class="user-panel" id="userPanel" data-testid="user-panel" style="display: none;">
-                <span>Игрок: <strong id="usernameDisplay" data-testid="username-display"></strong></span>
+                <a href="/admin" id="adminLink" data-testid="admin-nav-link" style="display: none; color: #f59e0b; font-weight: 600; text-decoration: none;">Админ-панель</a>
+                <a href="/profile" data-testid="profile-nav-link" style="color: var(--text); text-decoration: none; font-weight: 600;">Мои ключи</a>
                 <span>Баланс: <strong id="balanceDisplay" data-testid="balance-display">0</strong> ₽</span>
                 <button class="success" onclick="topUpWallet()" data-testid="topup-btn">+1000 ₽</button>
                 <button class="secondary" onclick="logout()" data-testid="logout-btn">Выйти</button>
@@ -42,11 +43,6 @@
         </section>
 
         <section class="grid" id="gamesGrid" data-testid="games-grid"></section>
-
-        <section class="orders-section" id="ordersSection" data-testid="orders-section" style="display: none;">
-            <h2>Мои купленные ключи</h2>
-            <div id="ordersList" data-testid="orders-list" style="margin-top: 15px;"></div>
-        </section>
     </main>
 
     <!-- Модалка входа/регистрации -->

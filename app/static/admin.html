@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ-панель — GameStore</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <a href="/" class="logo" style="text-decoration: none;">GameStore Admin</a>
+            <div class="user-panel">
+                <a href="/" data-testid="back-to-catalog-link" style="color: var(--text); text-decoration: none;">В каталог</a>
+                <button class="secondary" onclick="logout()" data-testid="logout-btn">Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="max-width: 500px;">
+        <div id="alertBox" class="alert" data-testid="alert-box"></div>
+        <div class="card" style="gap: 12px;">
+            <h2>Добавить игру в каталог</h2>
+            <input type="text" id="newGameTitle" placeholder="Название игры" data-testid="admin-title-input">
+            <select id="newGameGenre" data-testid="admin-genre-select">
+                <option value="RPG">RPG</option>
+                <option value="Action">Action</option>
+                <option value="Indie">Indie</option>
+            </select>
+            <select id="newGamePlatform" data-testid="admin-platform-select">
+                <option value="PC">PC</option>
+                <option value="PS5">PS5</option>
+            </select>
+            <input type="number" id="newGamePrice" placeholder="Цена (₽)" data-testid="admin-price-input">
+            <input type="number" id="newGameStock" placeholder="Количество ключей" value="10" data-testid="admin-stock-input">
+            <button class="success" onclick="createGameAdmin()" data-testid="admin-create-btn">Создать игру</button>
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

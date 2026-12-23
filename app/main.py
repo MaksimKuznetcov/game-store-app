@@ -47,6 +47,15 @@ def serve_frontend():
     return FileResponse("app/static/index.html")
 
 
+@app.get("/profile", include_in_schema=False)
+def serve_profile():
+    return FileResponse("app/static/profile.html")
+
+@app.get("/admin", include_in_schema=False)
+def serve_admin():
+    return FileResponse("app/static/admin.html")
+
+
 @app.get("/health", tags=["System"])
 def health_check():
     return {"status": "ok"}

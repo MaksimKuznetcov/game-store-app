@@ -4,6 +4,7 @@ let selectedGameId = null;
 
 function showAlert(msg, isError = false) {
     const box = document.getElementById("alertBox");
+    if (!box) return;
     box.textContent = msg;
     box.className = "alert " + (isError ? "error" : "ok");
     setTimeout(() => { box.className = "alert"; }, 5000);
@@ -28,8 +29,10 @@ function openBuyModal(id, title, price) {
 }
 
 function closeModals() {
-    document.getElementById("authModal").classList.remove("open");
-    document.getElementById("buyModal").classList.remove("open");
+    const authModal = document.getElementById("authModal");
+    const buyModal = document.getElementById("buyModal");
+    if (authModal) authModal.classList.remove("open");
+    if (buyModal) buyModal.classList.remove("open");
 }
 
 async function submitAuth() {
@@ -58,31 +61,13 @@ async function submitAuth() {
     token = loginData.access_token;
     localStorage.setItem("token", token);
     closeModals();
-    await loadUserProfile();
+    await initPage();
 }
 
 function logout() {
     token = null;
     localStorage.removeItem("token");
-    document.getElementById("guestPanel").style.display = "flex";
-    document.getElementById("userPanel").style.display = "none";
-    document.getElementById("ordersSection").style.display = "none";
-}
-
-async function loadUserProfile() {
-    if (!token) return;
-    const res = await fetch("/api/auth/me", {
-        headers: { "Authorization": `Bearer ${token}` }
-    });
-    if (!res.ok) return logout();
-
-    const user = await res.json();
-    document.getElementById("guestPanel").style.display = "none";
-    document.getElementById("userPanel").style.display = "flex";
-    document.getElementById("usernameDisplay").textContent = user.username;
-    document.getElementById("balanceDisplay").textContent = user.balance;
-    document.getElementById("ordersSection").style.display = "block";
-    await loadOrders();
+    window.location.href = "/";
 }
 
 async function topUpWallet() {
@@ -102,6 +87,9 @@ async function topUpWallet() {
 }
 
 async function loadGames() {
+    const grid = document.getElementById("gamesGrid");
+    if (!grid) return;
+
     const search = document.getElementById("searchInput").value;
     const genre = document.getElementById("genreSelect").value;
     const platform = document.getElementById("platformSelect").value;
@@ -113,7 +101,6 @@ async function loadGames() {
 
     const res = await fetch(`/api/games?${params.toString()}`);
     const games = await res.json();
-    const grid = document.getElementById("gamesGrid");
     grid.innerHTML = "";
 
     games.forEach(game => {
@@ -164,8 +151,8 @@ async function confirmBuy() {
             return showAlert(data.detail || "Ошибка при покупке", true);
         }
 
-        showAlert(`Покупка успешна! Ваш ключ: ${data.activation_key}`);
-        await loadUserProfile();
+        showAlert("Покупка успешна! Ключ доступен в разделе «Мои ключи»");
+        await initPage();
         await loadGames();
     } finally {
         buyBtn.disabled = false;
@@ -173,12 +160,14 @@ async function confirmBuy() {
 }
 
 async function loadOrders() {
+    const list = document.getElementById("ordersList");
+    if (!list) return;
+
     const res = await fetch("/api/orders/my", {
         headers: { "Authorization": `Bearer ${token}` }
     });
     if (!res.ok) return;
     const orders = await res.json();
-    const list = document.getElementById("ordersList");
     list.innerHTML = orders.length ? "" : "<p style='color: var(--muted)'>У вас пока нет купленных игр.</p>";
 
     orders.forEach(o => {
@@ -186,12 +175,82 @@ async function loadOrders() {
         item.className = "order-item";
         item.setAttribute("data-testid", `order-item-${o.id}`);
         item.innerHTML = `
-            <span>Игра #${o.game_id} (оплачено ${o.price_paid} ₽)</span>
-            <span class="key-box" data-testid="order-key">${o.activation_key}</span>
+            <span>Заказ #${o.id} — Игра #${o.game_id} (оплачено ${o.price_paid} ₽)</span>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <span class="key-box" id="key-${o.id}" data-testid="order-key-${o.id}">••••-••••-••••</span>
+                <button class="secondary" data-testid="reveal-key-btn-${o.id}"
+                    onclick="document.getElementById('key-${o.id}').textContent='${o.activation_key}'; this.remove();">
+                    Показать ключ
+                </button>
+            </div>
         `;
         list.appendChild(item);
     });
 }
 
+async function createGameAdmin() {
+    const title = document.getElementById("newGameTitle").value.trim();
+    const genre = document.getElementById("newGameGenre").value;
+    const platform = document.getElementById("newGamePlatform").value;
+    const price = parseFloat(document.getElementById("newGamePrice").value);
+    const stock = parseInt(document.getElementById("newGameStock").value, 10);
+
+    const res = await fetch("/api/games", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({ title, genre, platform, price, stock })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+        return showAlert(data.detail || "Ошибка создания игры", true);
+    }
+    showAlert(`Игра «${data.title}» успешно добавлена в каталог!`);
+    document.getElementById("newGameTitle").value = "";
+    document.getElementById("newGamePrice").value = "";
+}
+
+async function initPage() {
+    const path = window.location.pathname;
+    if (!token) {
+        if (path === "/profile" || path === "/admin") {
+            window.location.href = "/";
+        }
+        return;
+    }
+
+    const res = await fetch("/api/auth/me", {
+        headers: { "Authorization": `Bearer ${token}` }
+    });
+    if (!res.ok) return logout();
+
+    const user = await res.json();
+
+    if (path === "/admin" && !user.is_admin) {
+        window.location.href = "/";
+        return;
+    }
+
+    const guestPanel = document.getElementById("guestPanel");
+    const userPanel = document.getElementById("userPanel");
+    if (guestPanel) guestPanel.style.display = "none";
+    if (userPanel) userPanel.style.display = "flex";
+
+    const adminLink = document.getElementById("adminLink");
+    if (adminLink && user.is_admin) adminLink.style.display = "inline";
+
+    const usernameEl = document.getElementById("usernameDisplay");
+    if (usernameEl) usernameEl.textContent = user.username;
+
+    const balanceEl = document.getElementById("balanceDisplay");
+    if (balanceEl) balanceEl.textContent = user.balance;
+
+    if (path === "/profile") {
+        await loadOrders();
+    }
+}
+
 loadGames();
-loadUserProfile();
+initPage();
