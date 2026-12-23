@@ -143,25 +143,33 @@ async function loadGames() {
 }
 
 async function confirmBuy() {
-    const promo = document.getElementById("promoInput").value.trim();
-    const res = await fetch("/api/orders/buy", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`
-        },
-        body: JSON.stringify({ game_id: selectedGameId, promo_code: promo || null })
-    });
-    const data = await res.json();
-    closeModals();
+    const buyBtn = document.querySelector('[data-testid="confirm-buy-btn"]');
+    if (buyBtn.disabled) return;
+    buyBtn.disabled = true;
 
-    if (!res.ok) {
-        return showAlert(data.detail || "Ошибка при покупке", true);
+    try {
+        const promo = document.getElementById("promoInput").value.trim();
+        const res = await fetch("/api/orders/buy", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({ game_id: selectedGameId, promo_code: promo || null })
+        });
+        const data = await res.json();
+        closeModals();
+
+        if (!res.ok) {
+            return showAlert(data.detail || "Ошибка при покупке", true);
+        }
+
+        showAlert(`Покупка успешна! Ваш ключ: ${data.activation_key}`);
+        await loadUserProfile();
+        await loadGames();
+    } finally {
+        buyBtn.disabled = false;
     }
-
-    showAlert(`Покупка успешна! Ваш ключ: ${data.activation_key}`);
-    await loadUserProfile();
-    await loadGames();
 }
 
 async function loadOrders() {
