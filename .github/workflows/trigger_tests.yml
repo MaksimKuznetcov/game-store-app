@@ -1,4 +1,4 @@
-name: Trigger API Tests
+name: Trigger Automated Tests
 
 on:
   push:
@@ -13,4 +13,11 @@ jobs:
         with:
           token: ${{ secrets.API_TESTS_DISPATCH_TOKEN }}
           repository: MaksimKuznetcov/game-store-api-tests
+          event-type: app-updated
+
+      - name: Trigger game-store-ui-tests workflow
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.API_TESTS_DISPATCH_TOKEN }}
+          repository: MaksimKuznetcov/game-store-ui-tests
           event-type: app-updated
