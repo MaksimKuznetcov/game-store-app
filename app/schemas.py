@@ -1,5 +1,5 @@
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 
 
 class UserCreate(BaseModel):
@@ -56,4 +56,4 @@ class OrderResponse(BaseModel):
 
 
 class WalletTopUp(BaseModel):
-    amount: float = Field(..., gt=0, le=50000)
+    amount: StrictFloat | StrictInt = Field(..., gt=0, le=50000)
