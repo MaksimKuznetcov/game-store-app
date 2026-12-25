@@ -1,0 +1,16 @@
+name: Trigger API Tests
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger game-store-api-tests workflow
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.API_TESTS_DISPATCH_TOKEN }}
+          repository: MaksimKuznetcov/game-store-api-tests
+          event-type: app-updated
