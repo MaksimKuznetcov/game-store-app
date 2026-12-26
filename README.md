@@ -65,3 +65,14 @@ docker compose down
 После запуска сайт откроется по адресу `http://localhost:8000`, а интерактивная документация API (Swagger) — по адресу `http://localhost:8000/docs`.
 
 При первом старте автоматически создается тестовый аккаунт администратора (`admin` / `admin123`) и наполняется базовый каталог игр.
+
+## Автоматизированное тестирование (CI/CD)
+
+>При каждом пуше в `main` через GitHub Actions автоматически запускаются два набора автотестов с публикацией отчетов на GitHub Pages:
+
+* **API и DB тесты** (`Pytest` + `Requests` + `Pydantic` + `Psycopg`):
+   * [Репозиторий: GameStore API & DB Automated Tests](https://github.com/MaksimKuznetcov/game-store-api-tests)
+   * [Отчет: Allure Report](https://maksimkuznetcov.github.io/game-store-api-tests/)
+* **UI тесты** (`Pytest` + `Playwright`):
+   * [Репозиторий: GameStore UI Automated Tests](https://github.com/MaksimKuznetcov/game-store-ui-tests)
+   * [Отчет: Allure Report](https://maksimkuznetcov.github.io/game-store-ui-tests/)
