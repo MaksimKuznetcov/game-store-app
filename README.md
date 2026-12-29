@@ -77,6 +77,14 @@ docker compose down
    * [Репозиторий: GameStore UI Automated Tests](https://github.com/MaksimKuznetcov/game-store-ui-tests)
    * [Отчет: Allure Report](https://maksimkuznetcov.github.io/game-store-ui-tests/)
 
+## Нагрузочное тестирование
+
+Отдельный проект для проверки производительности под нагрузкой (профили `Load`, `Stress`, `Spike` и проверка гонки данных при покупке ключей):
+
+* **Нагрузочные тесты** (`Python` + `Locust`):
+  * [Репозиторий: GameStore Load Tests](https://github.com/MaksimKuznetcov/game-store-load-tests)
+  * [Отчет: Locust Load Report](https://maksimkuznetcov.github.io/game-store-load-tests/)
+
 ## Версия с багами (`app_buggy`)
 
 Для проверки работы автотестов и генерации наглядных отчётов в проекте есть вторая папка `app_buggy/` с несколькими заложенными багами (в фильтрах, расчёте промокода, списании баланса, валидации карты и копировании ключа). Основная папка `app/` остаётся чистой.
