@@ -76,3 +76,28 @@ docker compose down
 * **UI тесты** (`Pytest` + `Playwright`):
    * [Репозиторий: GameStore UI Automated Tests](https://github.com/MaksimKuznetcov/game-store-ui-tests)
    * [Отчет: Allure Report](https://maksimkuznetcov.github.io/game-store-ui-tests/)
+
+## Версия с багами (`app_buggy`)
+
+Для проверки работы автотестов и генерации наглядных отчётов в проекте есть вторая папка `app_buggy/` с несколькими заложенными багами (в фильтрах, расчёте промокода, списании баланса, валидации карты и копировании ключа). Основная папка `app/` остаётся чистой.
+
+### Запуск локально:
+
+* **Linux / macOS / Git Bash:**
+  ```bash
+  APP_DIR=app_buggy docker compose up -d --build
+  ```
+* **Windows (PowerShell):**
+  ```powershell
+  \$env:APP_DIR="app_buggy"; docker compose up -d --build
+  ```
+* **Windows (CMD):**
+  ```cmd
+  set APP_DIR=app_buggy && docker compose up -d --build
+  ```
+
+Чтобы вернуть обычный режим, достаточно заново выполнить `docker compose up -d --build`.
+
+### Запуск в GitHub Actions:
+
+Во вкладке Actions репозитория `game-store-app` (или любого из проектов с тестами) можно запустить workflow вручную через Run workflow и выставить галочку `buggy_mode: true`.
