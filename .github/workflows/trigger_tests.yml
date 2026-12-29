@@ -3,6 +3,13 @@ name: Trigger Automated Tests
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      buggy_mode:
+        description: 'Run automated tests against buggy app_buggy version'
+        required: true
+        type: boolean
+        default: false
 
 jobs:
   trigger:
@@ -14,6 +21,7 @@ jobs:
           token: ${{ secrets.API_TESTS_DISPATCH_TOKEN }}
           repository: MaksimKuznetcov/game-store-api-tests
           event-type: app-updated
+          client-payload: '{"buggy_mode": "${{ inputs.buggy_mode || false }}"}'
 
       - name: Trigger game-store-ui-tests workflow
         uses: peter-evans/repository-dispatch@v3
@@ -21,3 +29,4 @@ jobs:
           token: ${{ secrets.API_TESTS_DISPATCH_TOKEN }}
           repository: MaksimKuznetcov/game-store-ui-tests
           event-type: app-updated
+          client-payload: '{"buggy_mode": "${{ inputs.buggy_mode || false }}"}'

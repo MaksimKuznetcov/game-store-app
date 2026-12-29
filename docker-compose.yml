@@ -22,6 +22,8 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql+psycopg://gamestore:gamestore_pass@db:5432/gamestore
+    volumes:
+      - ./${APP_DIR:-app}:/app/app
     ports:
       - "8000:8000"
     healthcheck:

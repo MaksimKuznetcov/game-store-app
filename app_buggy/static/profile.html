@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет — GameStore</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <a href="/" class="logo">GameStore</a>
+            <div class="user-panel">
+                <a href="/" class="nav-link" data-testid="back-to-catalog-link">В каталог</a>
+                <span>Игрок: <strong id="usernameDisplay" data-testid="profile-username"></strong></span>
+                <span>Баланс: <strong id="balanceDisplay" data-testid="profile-balance">0</strong> ₽</span>
+                <a href="/topup" class="btn-link" data-testid="topup-nav-link">Пополнить</a>
+                <button class="secondary" onclick="logout()" data-testid="logout-btn">Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="alertBox" class="alert" data-testid="alert-box"></div>
+        <h2 class="mb-20">Мои купленные игры</h2>
+        <div id="ordersList" data-testid="orders-list"></div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
